@@ -117,6 +117,15 @@ You then open the `.3mf` in your slicer and print it.
 
 ---
 
+## Android app
+
+[`android/`](android/README.md) holds **Print Customizer**, a native Android app
+that lets you adjust a model's measurements with sliders, preview it in 3D and
+export an STL straight from your phone. It currently includes the cable clip.
+See [`android/README.md`](android/README.md) to build and install it.
+
+---
+
 ## Repo layout
 
 ```
@@ -127,6 +136,7 @@ You then open the `.3mf` in your slicer and print it.
 ├── docs/
 │   ├── install-macos.md   ← Setup for macOS
 │   └── install-windows.md ← Setup for Windows
+├── android/               ← Android app (Kotlin) for customizing models on a phone
 ├── lib/
 │   └── common.scad        ← Shared OpenSCAD utilities (tolerance, rounded_cube, …)
 └── models/

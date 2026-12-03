@@ -17,6 +17,13 @@ if a part won't fit in that, split it or tell the user.
 When adding a new model `foo`, create `models/foo/foo.scad` — `make` will pick it up
 automatically. Don't put loose `.scad` files directly under `models/`.
 
+- `android/` — Android app (Kotlin) that customizes models on a phone. It doesn't
+  run OpenSCAD: each model it offers is a Kotlin port in
+  `android/app/src/main/java/com/printstarter/customizer/models/`. When you change
+  a `.scad` model that the app includes (currently `example` → `CableClip.kt`),
+  update the port to match and run `cd android && ./gradlew testDebugUnitTest`.
+  See `android/README.md`.
+
 ## Conventions
 
 - **All dimensions in millimeters.** No mixed units.
