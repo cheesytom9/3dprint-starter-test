@@ -39,7 +39,11 @@ class ModelView(context: Context) : GLSurfaceView(context) {
         renderMode = RENDERMODE_WHEN_DIRTY
     }
 
+    private var shown: Mesh? = null
+
     fun setMesh(mesh: Mesh) {
+        if (mesh === shown) return
+        shown = mesh
         queueEvent { renderer.upload(mesh) }
         requestRender()
     }

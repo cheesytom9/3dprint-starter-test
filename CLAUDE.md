@@ -17,12 +17,14 @@ if a part won't fit in that, split it or tell the user.
 When adding a new model `foo`, create `models/foo/foo.scad` — `make` will pick it up
 automatically. Don't put loose `.scad` files directly under `models/`.
 
-- `android/` — Android app (Kotlin) that customizes models on a phone. It doesn't
-  run OpenSCAD: each model it offers is a Kotlin port in
-  `android/app/src/main/java/com/printstarter/customizer/models/`. When you change
-  a `.scad` model that the app includes (currently `example` → `CableClip.kt`),
-  update the port to match and run `cd android && ./gradlew testDebugUnitTest`.
-  See `android/README.md`.
+- `android/` — Android app (Kotlin) that designs parts from a prompt with the Claude
+  API and builds them with its own CSG engine (it doesn't run OpenSCAD). Its
+  design rules for Claude live in the system prompt in
+  `android/app/src/main/java/com/printstarter/customizer/design/DesignGenerator.kt`;
+  keep them in step with the print rules below. The built-in example
+  `models/CableClip.kt` is a port of `models/example/example.scad`; update it if
+  that model changes. After changing app code, run
+  `cd android && ./gradlew testDebugUnitTest`. See `android/README.md`.
 
 ## Conventions
 

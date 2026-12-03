@@ -11,6 +11,7 @@ data class Parameter(
     val min: Double,
     val max: Double,
     val step: Double = 0.1,
+    val unit: String = "mm",
 )
 
 /**

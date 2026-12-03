@@ -32,6 +32,12 @@ android {
     buildFeatures {
         compose = true
     }
+    packaging {
+        resources {
+            // Licence and module files duplicated across the SDK's dependencies.
+            excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.kotlin_module", "META-INF/versions/9/OSGI-INF/MANIFEST.MF")
+        }
+    }
 }
 
 dependencies {
@@ -41,6 +47,9 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Claude API client; also brings Jackson, used to read designs.
+    implementation("com.anthropic:anthropic-java:3.17.0")
 
     testImplementation("junit:junit:4.13.2")
 }
