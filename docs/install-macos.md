@@ -77,13 +77,20 @@ update the `OPENSCAD` line at the top if your path is different.**
 > blocked by macOS Gatekeeper. Going via the app bundle avoids the
 > "openscad cannot be opened" dialog every time.
 
-## 5 — Install Bambu Studio
+## 5 — Install your printer's slicer
 
-Download from <https://bambulab.com/en/download/studio> → install → log in →
-add your Bambu Lab printer → calibrate.
+The slicer turns the `.stl` / `.3mf` mesh files Claude Code produces into
+printer instructions and sends them to the printer. Install the one that
+matches your printer:
 
-This is the slicer. Claude Code produces `.stl` / `.3mf` mesh files; you load
-them into Bambu Studio to slice and send to the printer.
+- **Bambu Lab (X1C, P1S, …)** — Bambu Studio: download from
+  <https://bambulab.com/en/download/studio> → install → log in → add your
+  Bambu Lab printer → calibrate.
+- **Elegoo Centauri Carbon 2** — ElegooSlicer: download it from Elegoo's
+  website (elegoo.com) → install → add the *Centauri Carbon 2* printer profile
+  → connect the printer over your network. If you have the CANVAS multi-color
+  unit, ElegooSlicer is also where you assign filaments to its four slots.
+  OrcaSlicer works too if you prefer it (ElegooSlicer is based on it).
 
 ## Done — back to the main flow
 

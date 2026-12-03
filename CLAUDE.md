@@ -1,7 +1,12 @@
 # 3D Print Design Project
 
-Parametric 3D models designed in OpenSCAD, targeting a Bambu Lab printer (X1 Carbon
-or P1S, 0.4 mm nozzle).
+Parametric 3D models designed in OpenSCAD, targeting an enclosed CoreXY printer with
+a 0.4 mm nozzle: Bambu Lab X1 Carbon or P1S (sliced in Bambu Studio), or Elegoo
+Centauri Carbon 2 (sliced in ElegooSlicer).
+
+Keep models printer-agnostic: don't bake printer-specific settings into the `.scad`
+files. Every supported printer has a build volume of at least 256 × 256 × 256 mm;
+if a part won't fit in that, split it or tell the user.
 
 ## Structure
 
@@ -48,7 +53,8 @@ When deciding model geometry, consider how it will be printed:
 
 - **Overhangs steeper than 45° from vertical need supports.** Try to design so
   large flat faces sit on the build plate.
-- **Internal bridges up to ~5 mm** print fine on the X1C/P1S without support.
+- **Internal bridges up to ~5 mm** print fine on the X1C, P1S and Centauri Carbon 2
+  without support.
 - **Holes printed vertically** come out round. Holes printed horizontally come out
   slightly egg-shaped — compensate by making them 0.2–0.3 mm oversize on the
   vertical axis.
@@ -58,18 +64,22 @@ When deciding model geometry, consider how it will be printed:
 If a part needs supports, mention it in a comment in the .scad file so the user
 knows when slicing.
 
-## Multi-material / support tricks (X1C or P1S with AMS)
+## Multi-material / support tricks (X1C or P1S with AMS, Centauri Carbon 2 with CANVAS)
 
 For ABS prints needing supports, the cleanest release comes from using **PLA as
 the support interface filament**. ABS for the part body, ABS for the support
 body, PLA only for the 2–3 interface layers that touch the part. PLA and ABS
-don't fuse — the support peels off and leaves a smooth surface. Set this in
-Bambu Studio's *Support* tab.
+don't fuse — the support peels off and leaves a smooth surface. Set this in the
+slicer's *Support* tab (Bambu Studio and ElegooSlicer both have it). On the
+Centauri Carbon 2 this needs the CANVAS unit and hasn't been tested yet — say so
+if you recommend it.
 
 For ABS prints with PLA in the AMS, the enclosed chamber should NOT be fully
 sealed — crack the front door so the chamber stays around 40–45 °C, otherwise
 PLA softens and clogs. This applies equally to the X1C and P1S (both are
-passively heated by the bed; neither has an active chamber heater stock).
+passively heated by the bed; neither has an active chamber heater stock). The
+Centauri Carbon 2 has an automatically controlled vent grille and chamber fan;
+if PLA clogs during ABS prints there, crack the door as well.
 
 ## When to use the shared library
 
